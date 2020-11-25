@@ -47,7 +47,7 @@
 - create a role by name **facility-admin**
 
 ## API to create facility admin
-The below API is used to create facility admin
+The below API is used to create user
 `curl --location --request POST '<keycloak_host>/admin/realms/divoc/users' \
 --header 'Authorization: Bearer <sys-admin-token>' \
 --header 'Content-Type: application/json' \
@@ -58,3 +58,21 @@ The below API is used to create facility admin
         "mobile_number": "xxxxxxxxx"
     }
 }'`
+API to get user
+`curl --location --request GET 'https://divoc.xiv.in/keycloak/auth/admin/realms/divoc/users?username=<username>&exact=true' \
+--header 'Authorization: Bearer <sys-admin-token>' \
+--header 'Content-Type: application/json' \
+`
+API to add roles
+curl --location --request POST 'https://divoc.xiv.in/keycloak/auth/admin/realms/divoc/users/<user_id>/role-mappings/clients/f806ea15-8a99-48f9-9c5d-a4602ae7b9db' \
+--header 'Authorization: Bearer <sys-admin-token>' \
+--header 'Content-Type: application/json' \
+--data-raw '[
+    {
+        "id": "9da3a031-0c76-4077-9176-facfe70b12bc",
+        "name": "facillity-admin",
+        "composite": false,
+        "clientRole": true,
+        "containerId": "f806ea15-8a99-48f9-9c5d-a4602ae7b9db"
+    }
+]'

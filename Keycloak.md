@@ -81,3 +81,9 @@ API to add roles
         "containerId": "f806ea15-8a99-48f9-9c5d-a4602ae7b9db"
     }
 ]'`
+**f806ea15-8a99-48f9-9c5d-a4602ae7b9db** is the client id
+**9da3a031-0c76-4077-9176-facfe70b12bc** is the role id,
+since this not going to change,it can be hardcoded.
+
+Or we need to first fetch all the clients and roles and use their ids from that response.
+Alternatively, I'm trying to create a PR to allow passing the roles while creating the user itself.
